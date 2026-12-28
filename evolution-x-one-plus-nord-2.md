@@ -253,11 +253,11 @@ This is optional but could prove useful as those can be hard to find. Installing
 **Note that I have not tested this procedure while the device was in that state. Please tell me if it works or not.**
 
 - [Install mtkclient](https://github.com/bkerler/mtkclient#installation) (in case of issue see [Mtkclient troubleshooting](#mtkclient-troubleshooting))
-- Backup all partitions to `out` folder except user data (add `--preloader` if in brom). 
-  - Here we skip user data backup for a faster process. You can back it up too if you wish, but I don't think you could restore your personal data easily on evolution-x. It would probably be more usable in case you want to return back to the original ROM.
+- Backup all partitions to `out/` folder except user data
+  - Here we skip user data backup for a faster process.
 
 ``` 
-python mtk.py rl out --skip userdata
+python mtk.py rl out/ --skip userdata
 ```
 
 - Backup preloader (from brom mode)
@@ -423,7 +423,30 @@ Reboot.
 
 The Phone should now run Evolution-x!
 
+# Install evolution-x recovery (optional)
+
+Reboot to recovery (restart / recovery) and check if evolution-x recovery is installed. If you still booted to TWRP, [download evolution-x recovery partition](https://cdn.evolution-x.org/op6893/16/recovery) and flash it to the recovery partition.
+
+Reboot to fastbootd:
+
+```
+adb reboot fastboot
+```
+
+Flash partition: 
+
+```
+fastboot flash recovery recovery.img
+```
+
+Reboot to recovery to verify:
+
+```
+fastboot reboot recovery
+```
+
 # Play integrity
+
 ## Verify current play integrity status
 
 Download and install **Play Integrity API Checker** from the Play Store.
