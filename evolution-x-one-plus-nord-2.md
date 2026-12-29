@@ -20,6 +20,7 @@
   - [Flash firmware and ROM](#flash-firmware-and-rom)
   - [Format data](#format-data)
   - [Reboot](#reboot)
+- [Install evolution-x recovery (optional)](#install-evolution-x-recovery-optional)
 - [Play integrity](#play-integrity)
   - [Verify current play integrity status](#verify-current-play-integrity-status)
   - [Improve play integrity](#improve-play-integrity)
@@ -29,6 +30,7 @@
   - [Peripherals](#peripherals)
   - [Phone basics](#phone-basics)
   - [Applications and security](#applications-and-security)
+- [Upgrading](#upgrading)
 - [Troubleshooting](#troubleshooting)
   - [4g and 5g internet not working](#4g-and-5g-internet-not-working)
   - [Mtkclient troubleshooting](#mtkclient-troubleshooting)
@@ -517,6 +519,25 @@ Date: oct/nov 2026.
 | yubikey                 | Authenticating to a website using a yubikey                  | <span style="color:green">**OK**</span>     |
 | microsoft authenticator |                                                              | <span style="color:green">**OK**</span>     |
 | banking apps            | Most will probably not work (see [Improve play integrity](#improve-play-integrity)) | <span style="color:red">**KO**</span>       |
+
+# Upgrading
+
+Check if the new version is available through OTA (*system* menu). 
+
+If not:
+
+- Make sure you have installed evolution-x recovery (see [Install evolution-x recovery (optional)](#install-evolution-x-recovery-(optional))) (most recovery images would probably work too)
+
+- Reboot to recovery using the power button
+
+- Click `Apply update` then `Apply from ADB`
+- Sideload the new rom. Example from 11.11 to 12.5: 
+
+```
+adb sideload EvolutionX-17.0-20261223-op6893-12.5-Official.zip
+```
+
+- Click `Reboot system`
 
 # Troubleshooting
 
